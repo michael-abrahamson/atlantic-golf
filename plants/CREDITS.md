@@ -1,6 +1,6 @@
 # Plants and rocks
 
-All from Poly Haven (https://polyhaven.com), licence CC0 1.0 (https://polyhaven.com/license). Reduced, re-textured and turned into levels of detail by tools/plants.
+All from Poly Haven (https://polyhaven.com), licence CC0 1.0 (https://polyhaven.com/license). Reduced, re-textured and turned into levels of detail by tools/plants. Fynbos, silver, restio and dead are grown by tools/plants/grow.mjs, our own work.
 
 | Used as | Source | By | Licence |
 |---|---|---|---|

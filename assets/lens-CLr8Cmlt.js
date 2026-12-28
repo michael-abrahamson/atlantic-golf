@@ -1,0 +1,1 @@
+var e={focus:0,aperture:0};export{e as t};
