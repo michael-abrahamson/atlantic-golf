@@ -1,0 +1,1 @@
+var e={on:!1},t={after:new Set,camera:null,ball:{x:0,y:0,on:!1,far:0},aim:{x:0,y:0,on:!1},pin:{x:0,y:0,on:!1},short:!1,tries:[],reach:0,need:null,side:0};function n(e){let n=t.tries;if(!n.length)return null;let r={p:0,m:0};for(let t of n){if(e<=t.p)return r.m+(t.m-r.m)*(e-r.p)/(t.p-r.p||1);r=t}return r.m}export{t as n,e as r,n as t};
