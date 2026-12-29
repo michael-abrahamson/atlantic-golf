@@ -1,0 +1,9 @@
+import{Fi as e,V as t,pt as n,qr as r,st as i}from"./index-CW8vKylw.js";var a={u:{tDepth:i(),uTan:{value:new e},uNF:{value:new e},uCamWorld:{value:new r}},sun:{tSun:t.map,uSunK:t.k,uSunM:t.matrix},set(e){let t=e.projectionMatrix.elements;this.u.uTan.value.set(1/t[0],1/t[5]),this.u.uNF.value.set(e.near,e.far),this.u.uCamWorld.value.copy(e.matrixWorld)}},o=`fn sound(v: vec4f) -> bool { return all((bitcast<vec4u>(v) & vec4u(0x7f800000u)) != vec4u(0x7f800000u)); }`,s=[n,`
+fn viewZ(p: vec2f) -> f32 { let n = vec2f(textureDimensions(tDepth)); return toZ(textureLoad(tDepth, vec2i(clamp(floor(p * n), vec2f(0.0), n - 1.0)), 0).r, uNF); }
+fn point(p: vec2f) -> vec3f { let n = vec2f(textureDimensions(tDepth)); let c = clamp(floor(p * n), vec2f(0.0), n - 1.0); return viewAt((c + 0.5) / n, toZ(textureLoad(tDepth, vec2i(c), 0).r, uNF), uTan); }
+fn toWorld(v: vec3f) -> vec3f { return (uCamWorld * vec4f(v, 0.0)).xyz; }
+fn toView(v: vec3f) -> vec3f { return (vec4f(v, 0.0) * uCamWorld).xyz; }
+fn onScreen(k: vec3f) -> vec2f { return k.xy / (-k.z * uTan) * vec2f(0.5, -0.5) + 0.5; }
+// the way the surface faces (view space), from the nearer neighbour on each side so that edges stay clean
+fn facing(p: vec2f, P: vec3f, px: vec2f) -> vec3f { let r = point(p + vec2f(px.x, 0.0)) - P; let l = P - point(p - vec2f(px.x, 0.0)); let u = point(p - vec2f(0.0, px.y)) - P; let d = P - point(p + vec2f(0.0, px.y));
+  let a = p.x < px.x * 1.5 || (abs(r.z) < abs(l.z) && p.x < 1.0 - px.x * 1.5); let b = p.y > 1.0 - px.y * 1.5 || (abs(u.z) < abs(d.z) && p.y > px.y * 1.5); return normalize(cross(select(l, r, a), select(d, u, b))); }`];export{a as n,o as r,s as t};
