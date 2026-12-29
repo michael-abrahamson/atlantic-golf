@@ -1,0 +1,1 @@
+var e={source:`none`,tracked:!1,t:0,points:null,visibility:null,grip:[.35,-.12,0],shaft:[.55,-.83,0],swing:0,speed:0},t={video:null},n=new Set,r=e=>(n.add(e),()=>{n.delete(e)}),i=e=>n.forEach(t=>t(e));export{t as i,e as n,r,i as t};
